@@ -8,8 +8,6 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-import config
-from config import NAAM, EMAIL
 from calendar_integration import get_calendar_events, check_conflict, LOCAL_TZ
 from browser_utils import get_driver
 from parser import ask_custom_time_window
@@ -240,13 +238,8 @@ def run_timeful(url=None):
             print("Geen URL opgegeven. Bewerking geannuleerd.")
             return
 
-    name = NAAM
-    if not name or "YOUR_NAME_HERE" in name:
-        name = input("Voer je naam in: ").strip() or "Deelnemer"
-
-    email = EMAIL
-    if not email or "YOUR_EMAIL_HERE" in email:
-        email = input("Voer je e-mailadres in: ").strip() or "deelnemer@example.com"
+    name = input("Voer je naam in: ").strip() or "Deelnemer"
+    email = input("Voer je e-mailadres in: ").strip() or "deelnemer@example.com"
 
     # Haal ID uit URL
     parsed_path = urlparse(target_url).path.strip('/')
@@ -257,8 +250,7 @@ def run_timeful(url=None):
     print("\nAgenda-afspraken ophalen uit Google Calendar...")
     events = get_calendar_events()
 
-    browser_pref = getattr(config, "BROWSER", "auto")
-    driver = get_driver(browser_pref)
+    driver = get_driver()
     wait = WebDriverWait(driver, 20)
 
     try:

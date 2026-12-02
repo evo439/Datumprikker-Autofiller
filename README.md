@@ -11,12 +11,7 @@ Dit script vult automatisch polls in op [Datumprikker](https://datumprikker.nl/)
 
 1. **Repository clonen of downloaden**:
    Zorg dat alle bestanden in dezelfde map staan.
-2. **Instellingen configureren** in `config.py`:
-   - Open `config.py`.
-   - Vul je naam (`NAAM`) en e-mailadres (`EMAIL`) in.
-   - (Optioneel) Pas `BROWSER` aan: `"auto"` (standaard, detecteert automatisch een geïnstalleerde browser) of kies specifiek `"chrome"`, `"firefox"`, `"edge"`, etc.
-   - Pas `EXCLUDED_CALENDARS` aan als je bepaalde agenda's wilt negeren (zoals feestdagen).
-3. **Google Calendar API Credentials**:
+2. **Google Calendar API Credentials**:
    - Ga naar de [Google Cloud Console](https://console.cloud.google.com/).
    - Maak een project aan en schakel de **Google Calendar API** in.
    - Maak OAuth 2.0 Client ID inloggegevens aan (Desktop App).
@@ -34,16 +29,11 @@ Dit script vult automatisch polls in op [Datumprikker](https://datumprikker.nl/)
    - **2) Timeful (timeful.app)**
    - **3) LettuceMeet (lettucemeet.com)**
    - **4) Afsluiten**
-4. Plak vervolgens de URL van de poll in de terminal wanneer hierom wordt gevraagd.
-
-Je kunt de afzonderlijke scripts desgewenst ook direct uitvoeren:
-- Alleen Datumprikker: `python datumprikker-script.py` (of `python datumprikker_script.py`)
-- Alleen Timeful: `python timeful-script.py` (of `python timeful_script.py`)
-- Alleen LettuceMeet: `python lettucemeet-script.py` (of `python lettucemeet_script.py`)
-
+4. Voer in de terminal de URL van de poll, je naam en je e-mailadres in.
 5. **Eerste keer inloggen**: De eerste keer opent een browserscherm om in te loggen bij Google en leestoegang te verlenen tot je agenda. Dit genereert een `token.json` bestand zodat je niet telkens opnieuw hoeft in te loggen.
-6. Het script start de browser, leest de voorgestelde datums/tijdsloten uit, checkt je Google Calendar op conflicten en vult je beschikbaarheid in.
-7. De browser blijft openstaan zodat je de ingevulde gegevens kunt controleren. Druk op **Enter** in de terminal om af te ronden en de browser te sluiten.
+6. **Agenda's selecteren**: Je krijgt in de terminal een genummerde lijst van al je Google Calendar-agenda's te zien. Kies één of meerdere agenda's om mee te nemen (bijv. `1, 2, 3`, `1-3`, `alle`, of druk op **Enter** voor de standaardselectie).
+7. Het script start automatisch een geïnstalleerde browser, leest de voorgestelde datums/tijdsloten uit, checkt de gekozen agenda's op conflicten en vult je beschikbaarheid in.
+8. De browser blijft openstaan zodat je de ingevulde gegevens kunt controleren. Druk op **Enter** in de terminal om af te ronden en de browser te sluiten.
 
 ## Structuur van de bestanden
 
@@ -52,7 +42,6 @@ Je kunt de afzonderlijke scripts desgewenst ook direct uitvoeren:
 - **`timeful-script.py` / `timeful_script.py`**: Bevat de specifieke logica voor het invullen van Timeful (via Timeful Plugin API en DOM).
 - **`lettucemeet-script.py` / `lettucemeet_script.py`**: Bevat de specifieke logica voor het invullen van LettuceMeet (via de LettuceMeet GraphQL API).
 - **`browser_utils.py`**: Gedeelde browserdetectie en WebDriver configuratie voor Chrome, Firefox, Edge, Brave, Chromium en Safari.
-- **`calendar_integration.py`**: Beheert authenticatie met Google Calendar en detecteert tijdconflicten (`check_conflict`).
+- **`calendar_integration.py`**: Beheert authenticatie met Google Calendar, laat je interactief één of meerdere agenda's kiezen in de terminal, en detecteert tijdconflicten (`check_conflict`).
 - **`parser.py`**: Converteert Nederlandse datumaanduidingen naar datetime-objecten.
-- **`config.py`**: Centrale configuratie voor persoonlijke gegevens, browserkeuze en kalender-instellingen.
 - **`update_dependencies.py`**: Controleert en installeert automatisch eventuele ontbrekende Python packages.

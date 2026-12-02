@@ -173,7 +173,6 @@ def get_driver(browser_preference="auto"):
 
     raise RuntimeError(
         "Geen geschikte browser kunnen opstarten. "
-        "Zorg dat minstens één browser (Firefox, Chrome, Edge, Chromium, Brave) geïnstalleerd is, "
-        "of pas BROWSER aan in config.py.\n"
+        "Zorg dat minstens één browser (Firefox, Chrome, Edge, Chromium, Brave) geïnstalleerd is.\n"
         f"Gevonden fouten: {'; '.join(errors)}"
     )
