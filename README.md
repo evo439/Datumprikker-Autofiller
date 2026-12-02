@@ -38,9 +38,9 @@ Dit script vult automatisch polls in op [Datumprikker](https://datumprikker.nl/)
 ## Structuur van de bestanden
 
 - **`script.py`**: Het centrale startpunt met het interactieve terminal keuzemenu.
-- **`datumprikker-script.py` / `datumprikker_script.py`**: Bevat de specifieke logica voor het invullen van Datumprikker.
-- **`timeful-script.py` / `timeful_script.py`**: Bevat de specifieke logica voor het invullen van Timeful (via Timeful Plugin API en DOM).
-- **`lettucemeet-script.py` / `lettucemeet_script.py`**: Bevat de specifieke logica voor het invullen van LettuceMeet (via de LettuceMeet GraphQL API).
+- **`datumprikker_script.py`**: Bevat de specifieke logica voor het invullen van Datumprikker.
+- **`timeful_script.py`**: Bevat de specifieke logica voor het invullen van Timeful (via Timeful Plugin API en DOM).
+- **`lettucemeet_script.py`**: Bevat de specifieke logica voor het invullen van LettuceMeet (via de LettuceMeet GraphQL API).
 - **`browser_utils.py`**: Gedeelde browserdetectie en WebDriver configuratie voor Chrome, Firefox, Edge, Brave, Chromium en Safari.
 - **`calendar_integration.py`**: Beheert authenticatie met Google Calendar, laat je interactief één of meerdere agenda's kiezen in de terminal, en detecteert tijdconflicten (`check_conflict`).
 - **`parser.py`**: Converteert Nederlandse datumaanduidingen naar datetime-objecten.
