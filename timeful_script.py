@@ -233,13 +233,10 @@ def _submit_timeful_availability(driver, sanitized_id, name, email, available_ti
 
 
 def run_timeful(url=None):
-    target_url = url or getattr(config, "TIMEFUL_URL", None)
-    if not target_url or "YOUR_LINK_HERE" in target_url:
-        print("\nGeen geldige Timeful link gevonden in config.py.")
-        entered = input("Voer de Timeful URL in (bijv. https://timeful.app/e/...): ").strip()
-        if entered:
-            target_url = entered
-        else:
+    target_url = (url or "").strip()
+    if not target_url:
+        target_url = input("Voer de Timeful URL in (bijv. https://timeful.app/e/...): ").strip()
+        if not target_url:
             print("Geen URL opgegeven. Bewerking geannuleerd.")
             return
 

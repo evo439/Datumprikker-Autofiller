@@ -7,20 +7,17 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 import config
-from config import DATUMPRIKKER_URL, NAAM, EMAIL
+from config import NAAM, EMAIL
 from calendar_integration import get_calendar_events, check_conflict, LOCAL_TZ
 from browser_utils import get_driver
 import parser
 
 
 def run_datumprikker(url=None):
-    target_url = url or DATUMPRIKKER_URL
-    if not target_url or "YOUR_LINK_HERE" in target_url:
-        print("\nGeen geldige Datumprikker link gevonden in config.py.")
-        entered = input("Voer de Datumprikker URL in (bijv. https://datumprikker.nl/...): ").strip()
-        if entered:
-            target_url = entered
-        else:
+    target_url = (url or "").strip()
+    if not target_url:
+        target_url = input("Voer de Datumprikker URL in (bijv. https://datumprikker.nl/...): ").strip()
+        if not target_url:
             print("Geen URL opgegeven. Bewerking geannuleerd.")
             return
 
